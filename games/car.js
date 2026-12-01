@@ -31,6 +31,12 @@ let enemy3TurnSpeed= 15;
 
 let point= 0;
 let pointSpeed = 0.1;
+let pointAccelerate = 0;
+let pointAccelerateGap = 100;
+let pointAccelerateGapMultiplier = 1.1;
+
+
+let speedMultiplier= 1.5;
 
 let d;
 
@@ -65,20 +71,20 @@ function draw(){
     if(gameState === "START"){
         textAlign(CENTER);
         textSize(50);  
-        text("KRASCHA INTE!!!", width / 2, height / 2);
+        text("Don't crash!!!", width / 2, height / 2);
         textSize(20);
-        text("TRYCK PÅ SPACE FÖR ATT STARTA", width / 2, 500);
+        text("Press space to start", width / 2, 500);
     
-    } 
+    } else{
     
-    else if(gameState === "PLAY"){
+    
         playerYpos = constrain(playerYpos,(height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
         
         
         
 
         background( 85, 164, 38 );
-        if( crashed === false){
+        if(gameState==="PLAY"){
             if(keyIsDown("w") || keyIsDown("W")){
                 playerYpos=playerYpos-playerTurnSpeed*deltaTime;
 
@@ -100,10 +106,20 @@ function draw(){
         textSize(30);
         fill(255);
         text("Points:" + round(point), 100, 100);
-        if(crashed === false){
+        if(gameState==="PLAY"){
 
-        point += pointSpeed;
-        
+            point += pointSpeed;
+            pointAccelerate += pointSpeed;
+            if(pointAccelerate>=pointAccelerateGap){
+                pointAccelerate = 0;
+                pointAccelerateGap *= pointAccelerateGapMultiplier;
+
+                enemyTurnSpeed *= speedMultiplier;
+                enemy2TurnSpeed *= speedMultiplier;
+                enemy3TurnSpeed *= speedMultiplier;
+            }
+
+
         } 
         
         fill(75);
@@ -127,10 +143,11 @@ function draw(){
         fill(3, 252, 102  );
         rect(enemy3Xpos,enemy3Ypos - enemy3Width/2, enemy3Height,enemy3Width);
 
-        enemyXpos -= enemyTurnSpeed;
-        enemy2Xpos -= enemy2TurnSpeed;
-        enemy3Xpos -= enemy3TurnSpeed;
-
+        if(gameState==="PLAY"){
+            enemyXpos -= enemyTurnSpeed;
+            enemy2Xpos -= enemy2TurnSpeed;
+            enemy3Xpos -= enemy3TurnSpeed;
+        }
 
         if(enemyXpos<0-width/2){
             enemyXpos= width*1.5;
@@ -162,27 +179,65 @@ function draw(){
             gameState= "GAMEOVER";
         }
 
+    
+
         if(gameState === "GAMEOVER" ){
             textAlign(CENTER);
             fill(0,0,0, 200);
             rect(0, 0, width);
             textSize(80);
             fill(255, 0, 0);
-            text("Krockat!!", width / 2, height /2);
+            text("Crashed!!", width / 2, height /2);
             textSize(45);
             fill(255);
             text("Points:" + round(point), width/2, 500);
               
         }
 
-    }
+        if( gameState === "PAUSED"){
+            textAlign(CENTER);
+            fill(0,0,0, 200);
+            rect(0, 0, width);
+            textSize(80);
+            fill(255, 0, 0);
+            text("PAUSED", width / 2, height /2);
+            textSize(45);
+            fill(255);
+            text("Points:" + round(point), width/2, 500);
+              
+        }
+
+    }    
+
+    
 }
 
 function keyPressed(){
     if(keyCode === 32 ){
         reset();
     }
-}
+
+    if(key === "e" || key === "E"){ 
+        if(gameState === "PLAY"){
+            gameState = "PAUSED";
+            crashed===true;
+        }
+
+        else if(gameState === "PAUSED"){
+            gameState = "PLAY";
+            crashed===false;
+        }
+
+        else{
+
+        }
+    }
+
+    
+    }
+
+
+
 
 function reset(){
 
@@ -210,5 +265,10 @@ function reset(){
     crashed= false;
     gameState="PLAY";
     point= 0;
+
+    pointAccelerate = 0;
+    pointAccelerateGap = 100;
+    pointAccelerateGapMultiplier = 1.1;
+    speedMultiplier = 1.1;
 
 }
