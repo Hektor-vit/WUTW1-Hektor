@@ -28,11 +28,13 @@ let enemy3Height= 100;
 
 let enemy3TurnSpeed= 15;
 
+let lineX= enemyTurnSpeed * 0.8;
+
 
 let point= 0;
 let pointSpeed = 0.1;
 let pointAccelerate = 0;
-let pointAccelerateGap = 100;
+let pointAccelerateGap = 80;
 let pointAccelerateGapMultiplier = 1.1;
 
 
@@ -82,6 +84,7 @@ function draw(){
         
         
         
+        
 
         background( 85, 164, 38 );
         if(gameState==="PLAY"){
@@ -127,9 +130,12 @@ function draw(){
         rect(0, (height/2)-roadWidth/2, width, roadWidth );
 
         stroke(255);
-        strokeWeight(6);
-        line(0, height/2, width, height/2);
+        strokeWeight(3);  
+        line(0, height/2, width/4, height/2);
+        line(600, height/2, 600 + width/4, height/2);
+        line(1200, height/2, 1200+ width/4, height/2);
         noStroke();
+
 
         fill(255, 125, 125);
         rect(playerXpos,playerYpos - playerWidth/2, playerHeight,playerWidth);
@@ -141,7 +147,7 @@ function draw(){
         rect(enemy2Xpos,enemy2Ypos - enemy2Width/2, enemy2Height,enemy2Width);
 
         fill(3, 252, 102  );
-        rect(enemy3Xpos,enemy3Ypos - enemy3Width/2, enemy3Height,enemy3Width);
+        rect(enemy3Xpos,enemy3Ypos - enemy3Width/2, enemy3Height*3,enemy3Width*1.3);
 
         if(gameState==="PLAY"){
             enemyXpos -= enemyTurnSpeed;
@@ -164,7 +170,7 @@ function draw(){
             enemy3Ypos = random((height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
         }
 
-        d=dist(playerXpos, playerYpos, enemyXpos, enemyYpos);
+        d=dist(playerXpos, playerYpos, enemyXpos, enemyYpos,);
         if(d< playerWidth){
             gameState= "GAMEOVER";
         }
@@ -180,7 +186,7 @@ function draw(){
         }
 
     
-
+        
         if(gameState === "GAMEOVER" ){
             textAlign(CENTER);
             fill(0,0,0, 200);
@@ -267,7 +273,7 @@ function reset(){
     point= 0;
 
     pointAccelerate = 0;
-    pointAccelerateGap = 100;
+    pointAccelerateGap = 80;
     pointAccelerateGapMultiplier = 1.1;
     speedMultiplier = 1.1;
 
