@@ -126,4 +126,31 @@ p{
     border-radius: 2rem;
 }
 
+@media screen and (max-width:768px) {
+    .profil-box{
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        width:auto;
+
+    }
+
+    .run{
+        width: 105%;
+    }
+
+    .lasagne{
+        width: 105%;
+    }
+    
+    .nav-links{
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+
+    }
+
+    
+}
+
 
