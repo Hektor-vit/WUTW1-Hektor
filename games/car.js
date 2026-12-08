@@ -137,8 +137,9 @@ function draw(){
         noStroke();
 
 
-        fill(255, 125, 125);
-        rect(playerXpos,playerYpos - playerWidth/2, playerHeight,playerWidth);
+        //fill(255, 125, 125);
+       // rect(playerXpos,playerYpos - playerWidth/2, playerHeight,playerWidth);
+        drawCar();    
 
         fill(125, 125, 255);
         rect(enemyXpos,enemyYpos - enemyWidth/2, enemyHeight,enemyWidth);
@@ -146,7 +147,7 @@ function draw(){
         fill(255, 255, 125);
         rect(enemy2Xpos,enemy2Ypos - enemy2Width/2, enemy2Height,enemy2Width);
 
-        fill(3, 252, 102  );
+        fill(3, 252, 102 );
         rect(enemy3Xpos,enemy3Ypos - enemy3Width/2, enemy3Height*3,enemy3Width*1.3);
 
         if(gameState==="PLAY"){
@@ -240,6 +241,30 @@ function keyPressed(){
     }
 
     
+    }
+
+    
+        function drawCar() {
+            push();
+            rectMode(CENTER);
+            
+          
+            fill(40);
+            rect(playerXpos - playerHeight * 0.3, playerYpos - playerWidth * 0.55, 12, 6);
+            rect(playerXpos + playerHeight * 0.3, playerYpos - playerWidth * 0.55, 12, 6);
+            rect(playerXpos - playerHeight * 0.3, playerYpos + playerWidth * 0.55, 12, 6);
+            rect(playerXpos + playerHeight * 0.3, playerYpos + playerWidth * 0.55, 12, 6);
+          
+            
+            fill(255, 125, 125);
+            rect(playerXpos, playerYpos, playerHeight, playerWidth, 5); 
+          
+            
+            fill(200, 230, 255);
+            rect(playerXpos + playerHeight * 0.15, playerYpos, playerHeight * 0.25, playerWidth * 0.8, 2);
+            pop();
+          
+
     }
 
 
