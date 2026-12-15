@@ -1,11 +1,13 @@
 let roadWidth= 400;
 
-let playerXpos= 50;
-let playerYpos;
-let playerWidth= 70;
-let playerHeight= 100;
 
-let playerTurnSpeed= 0.5;
+let player={
+    x: 50,
+    y: 100,
+    w: 70,
+    h: 100,
+    speed: 0.5
+}
 
 let enemyXpos= 50;
 let enemyYpos;
@@ -55,7 +57,7 @@ let gameState="START"
 function setup(){
     createCanvas( windowWidth, windowHeight);
 
-    playerYpos= height/2;
+    player.y= height/2;
 
 
     enemyXpos= random((height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
@@ -80,7 +82,7 @@ function draw(){
     } else{
     
     
-        playerYpos = constrain(playerYpos,(height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
+        player.y = constrain(player.y,(height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
         
         
         
@@ -89,19 +91,19 @@ function draw(){
         background( 85, 164, 38 );
         if(gameState==="PLAY"){
             if(keyIsDown("w") || keyIsDown("W")){
-                playerYpos=playerYpos-playerTurnSpeed*deltaTime;
+                player.y=player.y-player.speed*deltaTime;
 
             }
             if(keyIsDown("s") || keyIsDown("S")){
-                playerYpos= playerYpos+playerTurnSpeed*deltaTime;
+                player.y= player.y+player.speed*deltaTime;
 
             }
             if(keyIsDown("d") || keyIsDown("D")){
-                playerXpos= playerXpos+playerTurnSpeed*deltaTime;
+                player.x= player.x+player.speed*deltaTime;
             }
 
             if(keyIsDown("a") || keyIsDown("A")){
-                playerXpos= playerXpos-playerTurnSpeed*deltaTime;
+                player.x= player.x-player.speed*deltaTime;
             }
         }
         
@@ -138,7 +140,7 @@ function draw(){
 
 
         //fill(255, 125, 125);
-       // rect(playerXpos,playerYpos - playerWidth/2, playerHeight,playerWidth);
+       // rect(player.x,player.y - player.w/2, player.h,player.w);
         drawCar();    
 
         fill(125, 125, 255);
@@ -171,18 +173,18 @@ function draw(){
             enemy3Ypos = random((height/2)-roadWidth/2.5,(height/2) + roadWidth/2.5);
         }
 
-        d=dist(playerXpos, playerYpos, enemyXpos, enemyYpos,);
-        if(d< playerWidth){
+        d=dist(player.x, player.y, enemyXpos, enemyYpos,);
+        if(d< player.w){
             gameState= "GAMEOVER";
         }
 
-        d=dist(playerXpos, playerYpos, enemy2Xpos, enemy2Ypos);
-        if(d< playerWidth){
+        d=dist(player.x, player.y, enemy2Xpos, enemy2Ypos);
+        if(d< player.w){
             gameState= "GAMEOVER";
         }
 
-        d=dist(playerXpos, playerYpos, enemy3Xpos, enemy3Ypos);
-        if(d< playerWidth){
+        d=dist(player.x, player.y, enemy3Xpos, enemy3Ypos);
+        if(d< player.w){
             gameState= "GAMEOVER";
         }
 
@@ -206,7 +208,7 @@ function draw(){
             fill(0,0,0, 200);
             rect(0, 0, width);
             textSize(80);
-            fill(255, 0, 0);
+            fill(0, 0, 255);
             text("PAUSED", width / 2, height /2);
             textSize(45);
             fill(255);
@@ -250,18 +252,18 @@ function keyPressed(){
             
           
             fill(40);
-            rect(playerXpos - playerHeight * 0.3, playerYpos - playerWidth * 0.55, 12, 6);
-            rect(playerXpos + playerHeight * 0.3, playerYpos - playerWidth * 0.55, 12, 6);
-            rect(playerXpos - playerHeight * 0.3, playerYpos + playerWidth * 0.55, 12, 6);
-            rect(playerXpos + playerHeight * 0.3, playerYpos + playerWidth * 0.55, 12, 6);
+            rect(player.x - player.h * 0.3, player.y - player.w * 0.55, 12, 6);
+            rect(player.x + player.h * 0.3, player.y - player.w * 0.55, 12, 6);
+            rect(player.x - player.h * 0.3, player.y + player.w * 0.55, 12, 6);
+            rect(player.x + player.h * 0.3, player.y + player.w * 0.55, 12, 6);
           
             
             fill(255, 125, 125);
-            rect(playerXpos, playerYpos, playerHeight, playerWidth, 5); 
+            rect(player.x, player.y, player.h, player.w, 5); 
           
             
             fill(200, 230, 255);
-            rect(playerXpos + playerHeight * 0.15, playerYpos, playerHeight * 0.25, playerWidth * 0.8, 2);
+            rect(player.x + player.h * 0.15, player.y, player.h * 0.25, player.w * 0.8, 2);
             pop();
           
 
@@ -273,10 +275,10 @@ function keyPressed(){
 function reset(){
 
     
-    playerXpos= 50;
-    playerWidth= 70;
-    playerHeight= 100;
-    playerTurnSpeed= 0.5;
+    player.x= 50;
+    player.w= 70;
+    player.h= 100;
+    player.speed= 0.5;
 
     enemyXpos= width-50;
     enemyWidth= 70;
