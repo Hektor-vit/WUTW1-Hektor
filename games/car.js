@@ -215,8 +215,27 @@ function draw(){
             text("Points:" + round(point), width/2, 500);
               
         }
+        if(point >= 300){
+            gameState ="FINISHED";
+        }
+
+        if( gameState === "FINISHED"){
+
+
+            textAlign(CENTER);
+            fill(0,0,0, 200);
+            rect(0, 0, width);
+            textSize(80);
+            fill(0, 255, 0);
+            text("YOU WON!!!", width / 2, height /2);
+            textSize(35);
+            fill(255);
+            text( "Press Space To Play Again", width/2, 500);
+
+        }
 
     }    
+
 
     
 }
@@ -243,10 +262,10 @@ function keyPressed(){
     }
 
     
-    }
+}
 
     
-        function drawCar() {
+    function drawCar() {
             push();
             rectMode(CENTER);
             

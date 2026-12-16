@@ -81,7 +81,7 @@ p{
 
 }
 
-.footer{
+footer{
     display: flex;
     background-color: var(--secondary-bg-color);
     font-weight: bold;
